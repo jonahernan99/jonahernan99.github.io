@@ -208,14 +208,15 @@
           <li>Reads Statistics Canada's open NOC files into one record per occupation, with duties, requirements and 27,935 example job titles</li>
           <li>Splits each occupation into citable passages and keeps exclusions out of the index, since they name the occupations a group does not cover</li>
           <li>BM25 retrieval written from scratch and tested against the formula, as the baseline for semantic and hybrid retrieval</li>
-          <li>Next: a benchmark from real Job Bank postings (employer titles with the NOC code they chose), embeddings, and cited answers generated with an LLM</li>
+          <li>Built a benchmark of 2,500 real employer job titles from Job Bank, labelled with the occupation their postings were classified under, with label noise measured (94% agreement)</li>
+          <li>The BM25 baseline ranks the right occupation first for 38% of English titles but 4% of French ones, which points to a bilingual index before embeddings and LLM answers</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
           <li>Python</li><li>RAG</li><li>Information retrieval</li><li>BM25</li><li>Open data</li><li>pytest</li>
         </ul>
         <div class="links">
           <a href="https://github.com/jonahernan99/noc-rag-assistant" rel="noopener">Source code →</a>
-          <span class="muted">24 tests · CI · data under the Open Government Licence – Canada</span>
+          <span class="muted">41 tests · CI · data under the Open Government Licence – Canada</span>
         </div>
       </article>
     </section>
