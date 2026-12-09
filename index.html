@@ -213,13 +213,14 @@
           <li>Found that 30% of real titles are French, which an English index almost never matched (4% right first); indexing the NOC in both official languages raised top-1 accuracy from 28% to 42% overall and from 4% to 47% on French titles</li>
           <li>Compared retrievers with paired significance tests (exact McNemar): with equal weights the hybrid lost to keyword matching on the full set (42% vs. 40% right first, p = 0.020); with the fusion weight tuned on a separate sample of titles it wins (42% to 44%, p &lt; 0.001) and on tech titles (25% to 30%, p = 0.005)</li>
           <li>Tested a larger embedding model (E5 base): no detectable gain on its own, and a small one inside the tuned hybrid, so most of the improvement came from tuning, not model size</li>
+          <li>Generates answers with the Claude API from the retrieved passages, sent as search results split into sentences so each citation names the exact duty or requirement it relies on; every citation is checked against the passages sent before the answer is shown</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
-          <li>Python</li><li>RAG</li><li>Information retrieval</li><li>BM25</li><li>Embeddings</li><li>Open data</li><li>pytest</li>
+          <li>Python</li><li>RAG</li><li>Information retrieval</li><li>BM25</li><li>Embeddings</li><li>Claude API</li><li>Open data</li><li>pytest</li>
         </ul>
         <div class="links">
           <a href="https://github.com/jonahernan99/noc-rag-assistant" rel="noopener">Source code →</a>
-          <span class="muted">83 tests · CI · data under the Open Government Licence – Canada</span>
+          <span class="muted">104 tests · CI · data under the Open Government Licence – Canada</span>
         </div>
       </article>
     </section>
