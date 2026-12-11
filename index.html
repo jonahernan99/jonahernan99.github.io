@@ -225,6 +225,33 @@
           <span class="muted">v0.2.0 · 130 tests · CI · data under the Open Government Licence – Canada</span>
         </div>
       </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Disaster Response AI</h3>
+          <span class="badge wip">In progress</span>
+        </div>
+        <p class="tagline">Open-data disaster response for Canada, Colombia and the world, built one master's course at a time.</p>
+        <p>
+          The integrating project of my master's: each course adds a module, from impact
+          analytics and databases to satellite damage assessment and multilingual crisis-message
+          NLP. The first module joins the official disaster records of Colombia and Canada into
+          one table, and documents every problem found in the source data.
+        </p>
+        <ul class="points">
+          <li>Joins 48,399 Colombian emergencies (UNGRD, 2019–2025) and 1,489 Canadian disasters (Canadian Disaster Database, 1900–2022) into one events table with shared hazards, locations and impact counts</li>
+          <li>Maps every raw label of both countries to 17 shared hazards, including a wildfire label that Colombia renamed in 2023</li>
+          <li>Found that the 2025 Colombian release stores a running number where municipality codes should be, and located its events by name instead, using short names learned from earlier releases: checked on held-out data, the name lookup agrees with the official code in 16,003 of 16,003 rows</li>
+          <li>Counts every fix in a data-quality report, so no cleaning step is hidden</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>Data engineering</li><li>Data quality</li><li>Open data</li><li>Geospatial</li><li>pytest</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/jonahernan99/disaster-response-ai" rel="noopener">Source code →</a>
+          <span class="muted">v0.1.0 · 47 tests · CI · Colombian and Canadian open data</span>
+        </div>
+      </article>
     </section>
 
     <section class="section container" id="research" aria-labelledby="research-title">
