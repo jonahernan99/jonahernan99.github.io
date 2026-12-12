@@ -243,13 +243,15 @@
           <li>Maps every raw label of both countries to 17 shared hazards, including a wildfire label that Colombia renamed in 2023</li>
           <li>Found that the 2025 Colombian release stores a running number where municipality codes should be, and located its events by name instead, using short names learned from earlier releases: checked on held-out data, the name lookup agrees with the official code in 16,003 of 16,003 rows</li>
           <li>Counts every fix in a data-quality report, so no cleaning step is hidden</li>
+          <li>Analytics module: every hazard follows Colombia's two rainy and two dry seasons; the hazard mix differs by region (Cramér's V 0.15); and floods affect more people per event than landslides, tested with rank methods after Levene's test ruled out ANOVA</li>
+          <li>Linked monthly emergencies to El Niño / La Niña after removing seasonality: floods and landslides fall as NOAA's Oceanic Niño Index rises (Spearman −0.72) and wildfires rise with it (+0.44), checked with a permutation test that respects month-to-month dependence, and reported with its limit: seven years hold only one La Niña and one El Niño</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
-          <li>Python</li><li>Data engineering</li><li>Data quality</li><li>Open data</li><li>Geospatial</li><li>pytest</li>
+          <li>Python</li><li>Data engineering</li><li>Data quality</li><li>Statistics</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
         </ul>
         <div class="links">
           <a href="https://github.com/jonahernan99/disaster-response-ai" rel="noopener">Source code →</a>
-          <span class="muted">v0.1.0 · 47 tests · CI · Colombian and Canadian open data</span>
+          <span class="muted">v0.2.0 · 84 tests · CI · Colombian and Canadian open data, NOAA</span>
         </div>
       </article>
     </section>
