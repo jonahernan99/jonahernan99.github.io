@@ -241,18 +241,20 @@
         </p>
         <ul class="points">
           <li>Joins 48,399 Colombian emergencies (UNGRD, 2019–2025) and 1,489 Canadian disasters (Canadian Disaster Database, 1900–2022) into one events table with shared hazards, locations and impact counts</li>
-          <li>Maps every raw label of both countries to 17 shared hazards, including a wildfire label that Colombia renamed in 2023</li>
+          <li>Maps every raw label of both countries to 19 shared hazards, including a wildfire label that Colombia renamed in 2023</li>
           <li>Found that the 2025 Colombian release stores a running number where municipality codes should be, and located its events by name instead, using short names learned from earlier releases: checked on held-out data, the name lookup agrees with the official code in 16,003 of 16,003 rows</li>
           <li>Counts every fix in a data-quality report, so no cleaning step is hidden</li>
           <li>Analytics module: every hazard follows Colombia's two rainy and two dry seasons; the hazard mix differs by region (Cramér's V 0.15); and floods affect more people per event than landslides, tested with rank methods after Levene's test ruled out ANOVA</li>
           <li>Linked monthly emergencies to El Niño / La Niña after removing seasonality: floods and landslides fall as NOAA's Oceanic Niño Index rises (Spearman −0.72) and wildfires rise with it (+0.44), checked with a permutation test that respects month-to-month dependence, and reported with its limit: seven years hold only one La Niña and one El Niño</li>
+          <li>Databases module: a normalized PostgreSQL + PostGIS store with named constraints, loaded in one idempotent transaction that reports every bad row before writing; the constraints surfaced four real data errors (swapped coordinates, an event ending before it began, non-existent municipality codes), fixed at the source</li>
+          <li>Measured each index with <code>EXPLAIN (ANALYZE, BUFFERS)</code> on the 49,888 events: GiST cuts a 30 km radius query from 99 ms to 0.35 ms, a B-tree on an unindexed foreign key 7.1 ms to 0.03 ms, a GIN full-text index Spanish phrase search 1,188 ms to 32 ms; and reported the price, inserts 164 ms to 3,049 ms</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
-          <li>Python</li><li>Data engineering</li><li>Data quality</li><li>Statistics</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
+          <li>Python</li><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Data engineering</li><li>Data quality</li><li>Statistics</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
         </ul>
         <div class="links">
           <a href="https://github.com/jonahernan99/disaster-response-ai" rel="noopener">Source code →</a>
-          <span class="muted">v0.2.0 · 84 tests · CI · Colombian and Canadian open data, NOAA</span>
+          <span class="muted">v0.3.0 · 116 tests · CI with PostGIS · Colombian and Canadian open data, NOAA</span>
         </div>
       </article>
     </section>
@@ -289,7 +291,7 @@
         <div class="skill-group">
           <h3>Used in my projects</h3>
           <ul class="tags">
-            <li>Python</li><li>SQL</li><li>DuckDB</li><li>matplotlib</li><li>JavaScript</li><li>NumPy</li><li>scikit-learn</li><li>Hugging Face</li><li>sentence-transformers</li><li>YOLOv5</li><li>NLP</li><li>Computer vision</li><li>pytest</li><li>Git</li><li>GitHub Actions</li>
+            <li>Python</li><li>SQL</li><li>PostgreSQL</li><li>PostGIS</li><li>DuckDB</li><li>matplotlib</li><li>JavaScript</li><li>NumPy</li><li>scikit-learn</li><li>Hugging Face</li><li>sentence-transformers</li><li>YOLOv5</li><li>NLP</li><li>Computer vision</li><li>pytest</li><li>Git</li><li>GitHub Actions</li>
           </ul>
         </div>
         <div class="skill-group">
