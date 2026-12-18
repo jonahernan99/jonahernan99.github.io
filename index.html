@@ -248,13 +248,15 @@
           <li>Linked monthly emergencies to El Niño / La Niña after removing seasonality: floods and landslides fall as NOAA's Oceanic Niño Index rises (Spearman −0.72) and wildfires rise with it (+0.44), checked with a permutation test that respects month-to-month dependence, and reported with its limit: seven years hold only one La Niña and one El Niño</li>
           <li>Databases module: a normalized PostgreSQL + PostGIS store with named constraints, loaded in one idempotent transaction that reports every bad row before writing; designing and loading it surfaced four real data errors (swapped coordinates, an event ending before it began, non-existent municipality codes, a hazard filed under three groups), all fixed at the source</li>
           <li>Measured each index with <code>EXPLAIN (ANALYZE, BUFFERS)</code> on the 49,888 events: GiST cuts a 30 km radius query from 99 ms to 0.35 ms, a B-tree on an unindexed foreign key 7.1 ms to 0.03 ms, a GIN full-text index Spanish phrase search 1,188 ms to 32 ms; and reported the price, inserts 164 ms to 3,049 ms</li>
+          <li>Ingests live USGS earthquake and GDACS disaster alerts as versioned rows (newest version wins, old versions kept by a trigger, every run logged); writes in key order so parallel pollers cannot deadlock, shown by a test with eight concurrent writers (0 of 15 runs deadlocked, 5 of 5 with random order), plus tests of lost updates under READ COMMITTED vs REPEATABLE READ</li>
+          <li>Places each alert beside its nearest Colombian municipality with a PostGIS nearest-neighbour search and the past events recorded there</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
           <li>Python</li><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Data engineering</li><li>Data quality</li><li>Statistics</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
         </ul>
         <div class="links">
           <a href="https://github.com/jonahernan99/disaster-response-ai" rel="noopener">Source code →</a>
-          <span class="muted">v0.3.0 · 116 tests · CI with PostGIS · Colombian and Canadian open data, NOAA</span>
+          <span class="muted">v0.4.0 · 142 tests · CI with PostGIS · Colombian and Canadian open data, NOAA, USGS, GDACS</span>
         </div>
       </article>
     </section>
