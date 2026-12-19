@@ -250,13 +250,15 @@
           <li>Measured each index with <code>EXPLAIN (ANALYZE, BUFFERS)</code> on the 49,888 events: GiST cuts a 30 km radius query from 99 ms to 0.35 ms, a B-tree on an unindexed foreign key 7.1 ms to 0.03 ms, a GIN full-text index Spanish phrase search 1,188 ms to 32 ms; and reported the price, inserts 164 ms to 3,049 ms</li>
           <li>Ingests live USGS earthquake and GDACS disaster alerts as versioned rows (newest version wins, old versions kept by a trigger, every run logged); writes in key order so parallel pollers cannot deadlock, shown by a test with eight concurrent writers (0 of 15 runs deadlocked, 5 of 5 with random order), plus tests of lost updates under READ COMMITTED vs REPEATABLE READ</li>
           <li>Places each alert beside its nearest Colombian municipality with a PostGIS nearest-neighbour search and the past events recorded there</li>
+          <li>Machine-learning module: grouped 957 Colombian municipalities into three hazard profiles by clustering their hazard mix (log-ratio transform, PCA, k-means), keeping only partitions that stay stable under bootstrap resampling (ARI ≥ 0.8); flood-and-storm municipalities report a median of 1,162 people affected per year, against 92 to 191 in the other two profiles</li>
+          <li>Trained a triage model on reports from 2019 to 2024 to flag, at report time, the emergencies that will affect 100 or more people; tested once on 2025: average precision 0.54 against 0.34 for a per-hazard baseline (gain +0.17 to +0.24, paired bootstrap), and the top 10% of flags catch 41% of severe events instead of 19%; calibration and grouped permutation importance reported</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
-          <li>Python</li><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Data engineering</li><li>Data quality</li><li>Statistics</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
+          <li>Python</li><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Data engineering</li><li>Data quality</li><li>Statistics</li><li>Machine learning</li><li>scikit-learn</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
         </ul>
         <div class="links">
           <a href="https://github.com/jonahernan99/disaster-response-ai" rel="noopener">Source code →</a>
-          <span class="muted">v0.4.0 · 142 tests · CI with PostGIS · Colombian and Canadian open data, NOAA, USGS, GDACS</span>
+          <span class="muted">v0.5.0 · 160 tests · CI with PostGIS · Colombian and Canadian open data, NOAA, USGS, GDACS</span>
         </div>
       </article>
     </section>
