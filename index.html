@@ -253,13 +253,14 @@
           <li>Places each alert beside its nearest Colombian municipality with a PostGIS nearest-neighbour search and the past events recorded there</li>
           <li>Machine-learning module: grouped 957 Colombian municipalities into three hazard profiles by clustering their hazard mix (log-ratio transform, PCA, k-means), keeping only partitions that stay stable under bootstrap resampling (ARI ≥ 0.8); flood-and-storm municipalities report a median of 1,162 people affected per year, against 92 to 191 in the other two profiles</li>
           <li>Trained a triage model on reports from 2019 to 2024 to flag, at report time, the emergencies that will affect 100 or more people; tested once on 2025: average precision 0.54 against 0.34 for a per-hazard baseline (gain +0.17 to +0.24, paired bootstrap), and the top 10% of flags catch 41% of severe events instead of 19%; calibration and grouped permutation importance reported</li>
+          <li>Built a relief-team simulator that replays the 2025 reports day by day: with 2 teams, sending them only above a triage-score threshold reaches 128 of 573 severe events against 85 for first come, first served; tabular Q-learning adds 0.7–2.1% over the tuned threshold, clear only with 16 teams, and the report says so (it had looked better on the year where its settings were chosen)</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
-          <li>Python</li><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Data engineering</li><li>Data quality</li><li>Statistics</li><li>Machine learning</li><li>scikit-learn</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
+          <li>Python</li><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Data engineering</li><li>Data quality</li><li>Statistics</li><li>Machine learning</li><li>Reinforcement learning</li><li>scikit-learn</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
         </ul>
         <div class="links">
           <a href="https://github.com/jonahernan99/disaster-response-ai" rel="noopener">Source code →</a>
-          <span class="muted">v0.5.0 · 160 tests · CI with PostGIS · Colombian and Canadian open data, NOAA, USGS, GDACS</span>
+          <span class="muted">v0.6.0 · 175 tests · CI with PostGIS · Colombian and Canadian open data, NOAA, USGS, GDACS</span>
         </div>
       </article>
     </section>
