@@ -260,13 +260,14 @@
           <li>Built a relief-team simulator that replays the 2025 reports day by day: with 2 teams, sending them only above a triage-score threshold reaches 128 of 573 severe events against 85 for first come, first served; tabular Q-learning adds 0.7–2.1% over the tuned threshold, clear only with 16 teams, and the report says so (it had looked better on the year where its settings were chosen)</li>
           <li>Data-warehousing module (started ahead of the course): a star schema over the PostgreSQL store, one fact row per event with date (season, ENSO phase), hazard, place and source dimensions; stable surrogate keys across reloads, unknown members instead of null keys, missing counts kept null; 16 reconciliation checks against the source all pass, and the CSV export follows Power BI's model rules</li>
           <li>NLP module (started ahead of the course): a crisis-tweet classifier on HumAID (76,484 English tweets, ten humanitarian categories); TF-IDF and a linear SVM reach macro F1 0.73 on the authors' test split against 0.04 for the majority class, and the report shows where it fails: only 0.56 on requests for help, 19% of them read as offers of help</li>
+          <li>Designed a hand-labelled Spanish test set from 300 official Colombian incident reports, stratified by hazard, with repeated items to measure annotator consistency (Cohen's kappa) and a check that flags labels contradicted by the recorded death, injury and housing counts; the reports name people and carry ID and phone numbers, so numbers are masked and only event ids and labels are published</li>
         </ul>
         <ul class="tags" aria-label="Technologies">
           <li>Python</li><li>PostgreSQL</li><li>PostGIS</li><li>SQL</li><li>Data engineering</li><li>Data warehousing</li><li>Data quality</li><li>Statistics</li><li>Machine learning</li><li>Reinforcement learning</li><li>NLP</li><li>scikit-learn</li><li>DuckDB</li><li>SciPy</li><li>matplotlib</li><li>Open data</li><li>pytest</li>
         </ul>
         <div class="links">
           <a href="https://github.com/jonahernan99/disaster-response-ai" rel="noopener">Source code →</a>
-          <span class="muted">v0.8.1 · 197 tests · CI with PostGIS · Colombian and Canadian open data, NOAA, USGS, GDACS</span>
+          <span class="muted">v0.9.0 · 207 tests · CI with PostGIS · Colombian and Canadian open data, NOAA, USGS, GDACS</span>
         </div>
       </article>
     </section>
